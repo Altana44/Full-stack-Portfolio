@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap - Nikhil Pandey</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+        }
+        
+        .navbar {
+            background-color: var(--primary);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 100px 0;
+        }
+        
+        .section-card {
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .card-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+            font-weight: 600;
+        }
+        
+        .card-body {
+            padding: 30px;
+        }
+        
+        .demo-container {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 25px 0;
+            border: 2px dashed #dee2e6;
+        }
+        
+        .code-display {
+            background-color: #2d3748;
+            color: #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin: 15px 0;
+        }
+        
+        .example-highlight {
+            background-color: #e8f4fd;
+            border-left: 4px solid var(--secondary);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .demo-title {
+            color: var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+        
+        /* CV Demo Styles */
+        .cv-demo-container {
+            background-color: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .cv-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 40px 30px;
+        }
+        
+        .profile-pic-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+        }
+        
+        .profile-pic {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 5px solid white;
+            object-fit: cover;
+        }
+        
+        .cv-section {
+            padding: 30px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cv-section:last-child {
+            border-bottom: none;
+        }
+        
+        .section-title {
+            color: var(--primary);
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        
+        .skill-badge {
+            background-color: var(--secondary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            display: inline-block;
+        }
+        
+        .project-card {
+            border-left: 4px solid var(--secondary);
+            padding-left: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .tech-tag {
+            background-color: #e9f5fe;
+            color: var(--secondary);
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            margin-right: 8px;
+            margin-bottom: 5px;
+            display: inline-block;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .gpa-badge {
+            background-color: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        
+        .language-level {
+            height: 10px;
+            background-color: #ddd;
+            border-radius: 5px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+        
+        .language-progress {
+            height: 100%;
+            background-color: var(--secondary);
+        }
+        
+        .interactive-controls {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        
+        .toggle-btn {
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .font-size-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .font-size-input {
+            width: 70px;
+            text-align: center;
+        }
+        
+        .font-size-btn {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .upload-label {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .dark-mode {
+            background-color: #1a1a2e;
+            color: #e6e6e6;
+        }
+        
+        .dark-mode .cv-demo-container {
+            background-color: #16213e;
+        }
+        
+        .dark-mode .section-title {
+            color: #e6e6e6;
+        }
+        
+        .dark-mode .interactive-controls {
+            background-color: #0f3460;
+        }
+        
+        @media print {
+            .interactive-controls {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="mainpage.html">
+            <i class="fas fa-code me-2"></i>Nikhil Pandey e-Portfolio
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="fullstack.html">Full Stack</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="Html.html">HTML</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="CSS.html">CSS</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="Bootstrap.html">Bootstrap</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="Javascript.html">JavaScript</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="display-4">Full Stack Development Portfolio</h1>
+            <p class="lead">Demonstrating practical understanding of HTML, CSS, Bootstrap, and JavaScript</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <section id="bootstrap">
+            <div class="section-card">
+                <div class="card-header">
+                    <i class="fab fa-bootstrap me-2"></i>Bootstrap Framework - Interactive CV Demo
+                </div>
+                <div class="card-body">
+                    <h4 class="demo-title">Bootstrap for Interactive Applications</h4>
+                    
+                    <p>This interactive CV demonstrates how Bootstrap can be used to create dynamic, responsive web applications with JavaScript integration. It showcases Bootstrap's grid system, components, utilities, and custom JavaScript interactivity.</p>
+                    
+                    <div class="example-highlight">
+                        <h6><i class="fas fa-file-code me-2"></i>What this demonstrates:</h6>
+                        <ul>
+                            <li><strong>Responsive Layout:</strong> Bootstrap's grid system for different screen sizes</li>
+                            <li><strong>Interactive Components:</strong> Modals, buttons, form controls, and alerts</li>
+                            <li><strong>Custom JavaScript:</strong> Integrating Bootstrap with custom functionality</li>
+                            <li><strong>CSS Utilities:</strong> Using Bootstrap's utility classes for styling</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="demo-container">
+                        <h5 class="demo-title">Interactive CV Application</h5>
+                        
+                        <div class="interactive-controls">
+                            <h5 class="mb-3"><i class="fas fa-sliders-h me-2"></i>CV Controls</h5>
+                            <div class="d-flex flex-wrap mb-3">
+                                <button id="toggleSkills" class="btn btn-primary toggle-btn">
+                                    <i class="fas fa-code me-2"></i>Toggle Skills
+                                </button>
+                                <button id="toggleProjects" class="btn btn-success toggle-btn">
+                                    <i class="fas fa-project-diagram me-2"></i>Toggle Projects
+                                </button>
+                                <button id="changeTheme" class="btn btn-dark toggle-btn">
+                                    <i class="fas fa-moon me-2"></i>Dark Mode
+                                </button>
+                                <button id="printBtn" class="btn btn-danger toggle-btn">
+                                    <i class="fas fa-print me-2"></i>Print CV
+                                </button>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="form-label">Font Size (px):</label>
+                                    <div class="font-size-control">
+                                        <button id="decreaseFont" class="btn btn-outline-secondary font-size-btn">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                        <input type="number" class="form-control font-size-input" id="fontSize" min="12" max="24" value="16">
+                                        <button id="increaseFont" class="btn btn-outline-secondary font-size-btn">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                    <small class="text-muted">Adjust text size (12-24px)</small>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label class="form-label">Photo Controls:</label>
+                                    <div class="d-flex gap-2">
+                                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#photoModal">
+                                            <i class="fas fa-camera me-2"></i>Change Photo
+                                        </button>
+                                        <button id="resetPhoto" class="btn btn-outline-secondary">
+                                            <i class="fas fa-redo me-2"></i>Reset Photo
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Interactive CV Demo -->
+                        <div class="cv-demo-container" id="cvDemo">
+                            <!-- Header Section -->
+                            <div class="cv-header text-center text-md-start">
+                                <div class="row align-items-center">
+                                    <div class="col-md-3 text-center">
+                                        <div class="profile-pic-container">
+                                            <img id="profilePic" src="https://ui-avatars.com/api/?name=Nikhil+Pandey&size=150&background=3498db&color=fff&bold=true" alt="Nikhil Pandey" class="profile-pic">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-9">
+                                        <h1 class="display-5 mb-2">NIKHIL PANDEY</h1>
+                                        <p class="lead">Cybersecurity & Digital Forensics Student</p>
+                                        <div class="contact-info">
+                                            <div class="contact-item">
+                                                <i class="fas fa-envelope"></i>
+                                                <span>pandeynikhil754@gmail.com</span>
+                                            </div>
+                                            <div class="contact-item">
+                                                <i class="fas fa-phone"></i>
+                                                <span>+977 9746500287</span>
+                                            </div>
+                                            <div class="contact-item">
+                                                <i class="fab fa-linkedin"></i>
+                                                <span>linkedin.com/in/nikhil-pandey</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Education Section -->
+                            <div class="cv-section" id="education">
+                                <h2 class="section-title"><i class="fas fa-graduation-cap me-2"></i>EDUCATION</h2>
+                                <div class="row">
+                                    <div class="col-md-9">
+                                        <h4>University of Sunderland, ISMT College</h4>
+                                        <h5 class="text-primary">BSc (Hons) Cyber Security and Digital Forensics</h5>
+                                        <p class="text-muted">Expected Graduation 2027</p>
+                                        <p><strong>Related Coursework:</strong> Software Engineering, Full Stack Development, Computer Systems & Networks, Advanced Programming, Cybersecurity & Secure Networks, Digital Forensics, Penetration Testing, Ethical Hacking, Web Application Security, Cloud & Virtualization</p>
+                                    </div>
+                                    <div class="col-md-3 text-md-end">
+                                        <div class="gpa-badge">GPA: 3.9/4</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Experience Section -->
+                            <div class="cv-section" id="experience">
+                                <h2 class="section-title"><i class="fas fa-briefcase me-2"></i>RELEVANT EXPERIENCE</h2>
+                                <div class="mb-4">
+                                    <h4 class="text-primary">QA Intern / Trainee – Yarsa Labs, Kathmandu</h4>
+                                    
+                                    <div class="project-card">
+                                        <h5 class="project-title">Vein Finder Device Software</h5>
+                                        <div class="mb-2">
+                                            <span class="tech-tag">Python</span>
+                                            <span class="tech-tag">OpenCV</span>
+                                            <span class="tech-tag">Raspberry Pi 5</span>
+                                            <span class="tech-tag">Computer Vision</span>
+                                        </div>
+                                        <ul>
+                                            <li>Built real-time vision algorithm in Python/OpenCV on Raspberry Pi 5</li>
+                                            <li>Applied image enhancement, thresholding, and filtering to detect veins</li>
+                                            <li>Tuned performance for low-latency embedded execution</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="project-card">
+                                        <h5 class="project-title">Card Game</h5>
+                                        <div class="mb-2">
+                                            <span class="tech-tag">C#</span>
+                                            <span class="tech-tag">.NET</span>
+                                            <span class="tech-tag">Game Development</span>
+                                        </div>
+                                        <ul>
+                                            <li>Built interactive C# card game using .NET</li>
+                                            <li>Implemented player vs computer logic with swap mechanics</li>
+                                            <li>Created automated game log recording system</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Skills Section -->
+                            <div class="cv-section" id="skillsSection">
+                                <h2 class="section-title"><i class="fas fa-cogs me-2"></i>SKILLS</h2>
+                                
+                                <div class="mb-4">
+                                    <h5 class="text-primary">Programming:</h5>
+                                    <div id="programming-skills">
+                                        <span class="skill-badge">Python</span>
+                                        <span class="skill-badge">C# (.NET)</span>
+                                        <span class="skill-badge">Full Stack Development</span>
+                                        <span class="skill-badge">HTML5</span>
+                                        <span class="skill-badge">CSS3</span>
+                                        <span class="skill-badge">JavaScript</span>
+                                        <span class="skill-badge">SQL</span>
+                                        <span class="skill-badge">Bootstrap 5</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <h5 class="text-primary">QA Skills:</h5>
+                                    <div id="qa-skills">
+                                        <span class="skill-badge">Game troubleshooting</span>
+                                        <span class="skill-badge">Bug reporting</span>
+                                        <span class="skill-badge">Test case execution</span>
+                                        <span class="skill-badge">Workflow management</span>
+                                        <span class="skill-badge">Player support</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <h5 class="text-primary">Languages:</h5>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <p>B1 German</p>
+                                            <div class="language-level">
+                                                <div class="language-progress" style="width: 60%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <p>B2-C1 English</p>
+                                            <div class="language-level">
+                                                <div class="language-progress" style="width: 80%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Bootstrap Code Example -->
+                        <div class="mt-5">
+                            <h6 class="demo-title">Bootstrap & JavaScript Code Integration:</h6>
+                            <div class="code-display">
+                                <pre><code>&lt;!-- Bootstrap Grid System Example --&gt;
+&lt;div class="container"&gt;
+    &lt;div class="row"&gt;
+        &lt;div class="col-md-3"&gt;
+            &lt;div class="profile-pic-container"&gt;
+                &lt;img id="profilePic" src="..." class="profile-pic"&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="col-md-9"&gt;
+            &lt;h1 class="display-5"&gt;NIKHIL PANDEY&lt;/h1&gt;
+            &lt;!-- Additional content --&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Bootstrap Interactive Controls --&gt;
+&lt;div class="interactive-controls"&gt;
+    &lt;div class="d-flex flex-wrap mb-3"&gt;
+        &lt;button id="toggleSkills" class="btn btn-primary"&gt;
+            &lt;i class="fas fa-code me-2"&gt;&lt;/i&gt;Toggle Skills
+        &lt;/button&gt;
+        &lt;!-- More buttons --&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Bootstrap Modal for Photo Upload --&gt;
+&lt;div class="modal fade" id="photoModal" tabindex="-1"&gt;
+    &lt;div class="modal-dialog"&gt;
+        &lt;div class="modal-content"&gt;
+            &lt;div class="modal-header"&gt;
+                &lt;h5 class="modal-title"&gt;Upload Profile Photo&lt;/h5&gt;
+                &lt;button type="button" class="btn-close" data-bs-dismiss="modal"&gt;&lt;/button&gt;
+            &lt;/div&gt;
+            &lt;div class="modal-body"&gt;
+                &lt;!-- Modal content --&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- JavaScript Integration --&gt;
+&lt;script&gt;
+    // Toggle Skills Section
+    document.getElementById('toggleSkills').addEventListener('click', function() {
+        const skillsSection = document.getElementById('skillsSection');
+        skillsSection.style.display = 
+            skillsSection.style.display === 'none' ? 'block' : 'none';
+    });
+    
+    // Dark Mode Toggle
+    document.getElementById('changeTheme').addEventListener('click', function() {
+        document.body.classList.toggle('dark-mode');
+    });
+    
+    // Font Size Control
+    document.getElementById('increaseFont').addEventListener('click', function() {
+        let currentSize = parseInt(document.body.style.fontSize) || 16;
+        if (currentSize < 24) {
+            document.body.style.fontSize = (currentSize + 1) + 'px';
+        }
+    });
+&lt;/script&gt;</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Photo Upload Modal -->
+    <div class="modal fade" id="photoModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Upload Profile Photo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="mb-3">
+                        <input type="file" id="photoUpload" accept="image/*" class="form-control">
+                    </div>
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Recommended: Square image (1:1 ratio) for best results
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="savePhotoBtn">Save Photo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Full Stack Development Portfolio</h5>
+                    <p>Demonstrating practical understanding of modern web technologies through working examples.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Technologies</h5>
+                    <ul class="list-unstyled">
+                        <li>HTML5</li>
+                        <li>CSS3</li>
+                        <li>Bootstrap 5</li>
+                        <li>JavaScript</li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Student</h5>
+                    <p>Nikhil Pandey<br>
+                    BSc Cyber Security & Digital Forensics<br>
+                    University of Sunderland</p>
+                </div>
+            </div>
+            <hr class="bg-light my-4">
+            <div class="text-center">
+                <p class="mb-0">© 2025 Full Stack Development Portfolio - Assignment Submission</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Interactive CV JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Toggle Skills Section
+            document.getElementById('toggleSkills').addEventListener('click', function() {
+                const skillsSection = document.getElementById('skillsSection');
+                const isHidden = skillsSection.style.display === 'none';
+                skillsSection.style.display = isHidden ? 'block' : 'none';
+                this.innerHTML = isHidden ? 
+                    '<i class="fas fa-code me-2"></i>Hide Skills' : 
+                    '<i class="fas fa-code me-2"></i>Show Skills';
+            });
+
+            // Toggle Projects
+            document.getElementById('toggleProjects').addEventListener('click', function() {
+                const projectCards = document.querySelectorAll('.project-card');
+                const isHidden = projectCards[0].style.display === 'none';
+                
+                projectCards.forEach(card => {
+                    card.style.display = isHidden ? 'block' : 'none';
+                });
+                
+                this.innerHTML = isHidden ? 
+                    '<i class="fas fa-project-diagram me-2"></i>Hide Projects' : 
+                    '<i class="fas fa-project-diagram me-2"></i>Show Projects';
+            });
+
+            // Dark Mode Toggle
+            document.getElementById('changeTheme').addEventListener('click', function() {
+                document.body.classList.toggle('dark-mode');
+                this.innerHTML = document.body.classList.contains('dark-mode') ? 
+                    '<i class="fas fa-sun me-2"></i>Light Mode' : 
+                    '<i class="fas fa-moon me-2"></i>Dark Mode';
+            });
+
+            // Font Size Controls
+            const fontSizeInput = document.getElementById('fontSize');
+            const cvDemo = document.getElementById('cvDemo');
+            
+            document.getElementById('increaseFont').addEventListener('click', function() {
+                let currentSize = parseInt(fontSizeInput.value) || 16;
+                if (currentSize < 24) {
+                    fontSizeInput.value = currentSize + 1;
+                    cvDemo.style.fontSize = (currentSize + 1) + 'px';
+                }
+            });
+
+            document.getElementById('decreaseFont').addEventListener('click', function() {
+                let currentSize = parseInt(fontSizeInput.value) || 16;
+                if (currentSize > 12) {
+                    fontSizeInput.value = currentSize - 1;
+                    cvDemo.style.fontSize = (currentSize - 1) + 'px';
+                }
+            });
+
+            fontSizeInput.addEventListener('change', function() {
+                let size = parseInt(this.value);
+                if (size >= 12 && size <= 24) {
+                    cvDemo.style.fontSize = size + 'px';
+                } else {
+                    this.value = 16;
+                    cvDemo.style.fontSize = '16px';
+                }
+            });
+
+            // Photo Upload
+            const photoUpload = document.getElementById('photoUpload');
+            const savePhotoBtn = document.getElementById('savePhotoBtn');
+            const profilePic = document.getElementById('profilePic');
+            const resetPhotoBtn = document.getElementById('resetPhoto');
+
+            savePhotoBtn.addEventListener('click', function() {
+                if (photoUpload.files && photoUpload.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        profilePic.src = e.target.result;
+                        const modal = bootstrap.Modal.getInstance(document.getElementById('photoModal'));
+                        modal.hide();
+                    };
+                    reader.readAsDataURL(photoUpload.files[0]);
+                }
+            });
+
+            resetPhotoBtn.addEventListener('click', function() {
+                profilePic.src = 'https://ui-avatars.com/api/?name=Nikhil+Pandey&size=150&background=3498db&color=fff&bold=true';
+            });
+
+            // Print Functionality
+            document.getElementById('printBtn').addEventListener('click', function() {
+                const printContent = document.getElementById('cvDemo').innerHTML;
+                const originalContent = document.body.innerHTML;
+                
+                document.body.innerHTML = `
+                    <!DOCTYPE html>
+                    <html>
+                    <head>
+                        <title>Nikhil Pandey - CV</title>
+                        <style>
+                            body { font-family: Arial, sans-serif; padding: 20px; }
+                            .cv-section { margin-bottom: 30px; }
+                            .section-title { color: #2c3e50; border-bottom: 2px solid #3498db; }
+                            .skill-badge { background-color: #3498db; color: white; padding: 5px 10px; border-radius: 15px; display: inline-block; margin: 2px; }
+                        </style>
+                    </head>
+                    <body>
+                        ${printContent}
+                        <script>
+                            window.onload = function() { window.print(); setTimeout(function(){ window.close(); }, 100); }
+                        <\/script>
+                    </body>
+                    </html>
+                `;
+            });
+
+            // Highlight QA Skills
+            document.getElementById('highlightQA').addEventListener('click', function() {
+                const qaSkills = document.querySelectorAll('#qa-skills .skill-badge');
+                qaSkills.forEach(badge => {
+                    badge.style.backgroundColor = badge.style.backgroundColor === 'yellow' ? '' : 'yellow';
+                    badge.style.color = badge.style.color === 'black' ? '' : 'black';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

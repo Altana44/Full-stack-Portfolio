@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML - Nikhil Pandey</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+        }
+        
+        .navbar {
+            background-color: var(--primary);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 100px 0;
+        }
+        
+        .section-card {
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .card-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+            font-weight: 600;
+        }
+        
+        .card-body {
+            padding: 30px;
+        }
+        
+        .demo-container {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 25px 0;
+            border: 2px dashed #dee2e6;
+        }
+        
+        .code-display {
+            background-color: #2d3748;
+            color: #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin: 15px 0;
+        }
+        
+        .example-highlight {
+            background-color: #e8f4fd;
+            border-left: 4px solid var(--secondary);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .live-demo {
+            border: 2px solid var(--secondary);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            background-color: white;
+        }
+        
+        .demo-title {
+            color: var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .tab-content {
+            padding: 20px;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+        }
+        
+        .nav-tabs .nav-link.active {
+            background-color: #f8f9fa;
+            border-bottom-color: #f8f9fa;
+        }
+        
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="mainpage.html">
+            <i class="fas fa-code me-2"></i>Nikhil Pandey e-Portfolio
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="fullstack.html">Full Stack</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="Html.html">HTML</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="CSS.html">CSS</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="Bootstrap.html">Bootstrap</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="Javascript.html">JavaScript</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="display-4">Full Stack Development Portfolio</h1>
+            <p class="lead">Demonstrating practical understanding of HTML, CSS, Bootstrap, and JavaScript</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <section id="html">
+            <div class="section-card">
+                <div class="card-header">
+                    <i class="fab fa-html5 me-2"></i>HTML - HyperText Markup Language
+                </div>
+                <div class="card-body">
+                    <h4 class="demo-title">HTML Structure and Semantics</h4>
+                    
+                    <p>HTML provides the structural foundation for all web content. It uses a system of elements and tags to define the content hierarchy.</p>
+                    
+                    <div class="example-highlight">
+                        <h6><i class="fas fa-file-code me-2"></i>Example</h6>
+                        <p><strong>What it demonstrates:</strong> This shows proper document structure, semantic elements, form implementation, and accessibility practices in a professional resume format.</p>
+                    </div>
+                    
+                    <div class="demo-container">
+                        <h5 class="demo-title">HTML Resume Structure </h5>
+                        
+                        <ul class="nav nav-tabs" id="htmlTabs" role="tablist">
+                            <li class="nav-item">
+                                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#htmlCode">Code</button>
+                            </li>
+                            <li class="nav-item">
+                                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#htmlPreview">Preview</button>
+                            </li>
+                        </ul>
+                        
+                        <div class="tab-content">
+                            <div class="tab-pane fade show active" id="htmlCode">
+                                <div class="code-display">
+                                    <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Nikhil Pandey - Resume&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;h1&gt;NIKHIL PANDEY&lt;/h1&gt;
+        &lt;p&gt;pandeynikhil754@gmail.com | +977 9746500287&lt;/p&gt;
+        &lt;hr&gt;
+    &lt;/header&gt;
+    
+    &lt;section&gt;
+        &lt;h2&gt;EDUCATION&lt;/h2&gt;
+        &lt;p&gt;&lt;strong&gt;University of Sunderland, ISMT College&lt;/strong&gt;&lt;/p&gt;
+        &lt;p&gt;BSc (Hons) Cyber Security and Digital Forensics&lt;/p&gt;
+    &lt;/section&gt;
+    
+    &lt;section&gt;
+        &lt;h2&gt;RELEVANT EXPERIENCE&lt;/h2&gt;
+        &lt;p&gt;&lt;strong&gt;QA Intern / Trainee – Yarsa Labs&lt;/strong&gt;&lt;/p&gt;
+        
+        &lt;h3&gt;Project: Vein Finder Device Software&lt;/h3&gt;
+        &lt;ul&gt;
+            &lt;li&gt;Built real-time vision algorithm in Python/OpenCV&lt;/li&gt;
+            &lt;li&gt;Applied image enhancement and filtering&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/section&gt;
+    
+    &lt;section&gt;
+        &lt;h2&gt;SKILLS&lt;/h2&gt;
+        &lt;p&gt;&lt;strong&gt;Programming:&lt;/strong&gt; Python, C#, HTML, CSS, JavaScript&lt;/p&gt;
+    &lt;/section&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+                                </div>
+                            </div>
+                            
+                            <div class="tab-pane fade" id="htmlPreview">
+                                <div class="live-demo">
+                                    <h1>NIKHIL PANDEY</h1>
+                                    <p>pandeynikhil754@gmail.com | +977 9746500287</p>
+                                    <hr>
+                                    
+                                    <section>
+                                        <h2>EDUCATION</h2>
+                                        <p><strong>University of Sunderland, ISMT College</strong></p>
+                                        <p>BSc (Hons) Cyber Security and Digital Forensics</p>
+                                    </section>
+                                    
+                                    <section>
+                                        <h2>RELEVANT EXPERIENCE</h2>
+                                        <p><strong>QA Intern / Trainee – Yarsa Labs</strong></p>
+                                        
+                                        <h3>Project: Vein Finder Device Software</h3>
+                                        <ul>
+                                            <li>Built real-time vision algorithm in Python/OpenCV</li>
+                                            <li>Applied image enhancement and filtering</li>
+                                        </ul>
+                                    </section>
+                                    
+                                    <section>
+                                        <h2>SKILLS</h2>
+                                        <p><strong>Programming:</strong> Python, C#, HTML, CSS, JavaScript</p>
+                                    </section>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <h6>HTML Concepts Demonstrated:</h6>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <ul>
+                                        <li>Proper HTML5 document structure</li>
+                                        <li>Semantic elements (header, section)</li>
+                                        <li>Headings hierarchy (h1, h2, h3)</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul>
+                                        <li>Unordered lists (ul, li)</li>
+                                        <li>Text formatting (strong, p)</li>
+                                        <li>Accessibility practices</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Full Stack Development Portfolio</h5>
+                    <p>Demonstrating practical understanding of modern web technologies through working examples.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Technologies</h5>
+                    <ul class="list-unstyled">
+                        <li>HTML5</li>
+                        <li>CSS3</li>
+                        <li>Bootstrap 5</li>
+                        <li>JavaScript</li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Student</h5>
+                    <p>Nikhil Pandey<br>
+                    BSc Cyber Security & Digital Forensics<br>
+                    University of Sunderland</p>
+                </div>
+            </div>
+            <hr class="bg-light my-4">
+            <div class="text-center">
+                <p class="mb-0">© 2025 Full Stack Development Portfolio - Assignment Submission</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Stack Development - Nikhil Pandey</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+        }
+        
+        .navbar {
+            background-color: var(--primary);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 100px 0;
+        }
+        
+        .section-card {
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .card-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+            font-weight: 600;
+        }
+        
+        .card-body {
+            padding: 30px;
+        }
+        
+        .demo-container {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 25px 0;
+            border: 2px dashed #dee2e6;
+        }
+        
+        .demo-title {
+            color: var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .atm-flow-step {
+            background-color: white;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .example-highlight {
+            background-color: #e8f4fd;
+            border-left: 4px solid var(--secondary);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .architecture-image-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 1px solid #dee2e6;
+            display: inline-block;
+            max-width: 100%;
+        }
+
+        .architecture-image {
+            border-radius: 4px;
+            max-height: 400px;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .architecture-image:hover {
+            transform: scale(1.02);
+        }
+
+        .image-caption {
+            font-style: italic;
+        }
+        
+        .video-thumbnail-link {
+            text-decoration: none;
+            display: block;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .video-thumbnail-link:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        .video-thumbnail-container {
+            position: relative;
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .video-thumbnail {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+        }
+        
+        .video-play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 0, 0, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .video-thumbnail-link:hover .video-play-button {
+            background: #ff0000;
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+        
+        /* ATM Interface Styling - FIXED COLORS */
+        .atm-interface {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            border-radius: 15px;
+            padding: 30px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 4px solid #7f8c8d;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .atm-screen {
+            background-color: #000000;
+            color: #27ae60 !important; /* GREEN TEXT FOR ATM SCREEN */
+            border-radius: 10px;
+            padding: 20px;
+            min-height: 200px;
+            margin-bottom: 20px;
+            font-family: 'Courier New', monospace;
+            border: 2px solid #27ae60;
+            overflow-y: auto;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            font-weight: bold;
+        }
+        
+        .atm-button {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            border: none;
+            color: white !important;
+            padding: 12px;
+            margin: 5px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .atm-button:hover {
+            background: linear-gradient(135deg, #2980b9 0%, #3498db 100%);
+            transform: translateY(-2px);
+            color: white !important;
+        }
+        
+        .atm-button-danger {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+        
+        .atm-button-success {
+            background: linear-gradient(135deg, #27ae60 0%, #219653 100%);
+        }
+        
+        .atm-button-warning {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+        }
+        
+        .atm-input {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.2);
+            color: white !important;
+            border-radius: 8px;
+            padding: 10px 15px;
+        }
+        
+        .atm-input:focus {
+            background: rgba(255,255,255,0.15);
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+            color: white !important;
+        }
+        
+        .atm-input::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+        
+        /* FIXED DROPDOWN STYLING */
+        .atm-select {
+            background: rgba(255,255,255,0.1) !important;
+            border: 2px solid rgba(255,255,255,0.2) !important;
+            color: white !important;
+            border-radius: 8px;
+            padding: 10px 15px;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") !important;
+            background-repeat: no-repeat !important;
+            background-position: right 0.75rem center !important;
+            background-size: 16px 12px !important;
+        }
+        
+        .atm-select option {
+            background-color: #2c3e50;
+            color: white;
+        }
+        
+        .atm-select:focus {
+            background: rgba(255,255,255,0.15) !important;
+            border-color: var(--secondary) !important;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2) !important;
+            color: white !important;
+        }
+        
+        .transaction-history {
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .transaction-item {
+            padding: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: white !important;
+        }
+        
+        .transaction-item:last-child {
+            border-bottom: none;
+        }
+        
+        .transaction-credit {
+            color: #27ae60 !important;
+            font-weight: bold;
+        }
+        
+        .transaction-debit {
+            color: #e74c3c !important;
+            font-weight: bold;
+        }
+        
+        .transaction-info {
+            color: #3498db !important;
+        }
+        
+        .pin-hint {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 2px solid #d35400;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3);
+        }
+        
+        .pin-hint i {
+            font-size: 1.2rem;
+            margin-right: 10px;
+        }
+        
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .architecture-image {
+                max-height: 250px;
+            }
+            .atm-interface {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="mainpage.html">
+                <i class="fas fa-code me-2"></i>Nikhil Pandey e-Portfolio
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="fullstack.html">Full Stack</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Html.html">HTML</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="CSS.html">CSS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Bootstrap.html">Bootstrap</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Javascript.html">JavaScript</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="display-4">Full Stack Development Portfolio</h1>
+            <p class="lead">Demonstrating practical understanding of HTML, CSS, Bootstrap, and JavaScript</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <section id="fullstack">
+            <div class="section-card">
+                <div class="card-header">
+                    <i class="fas fa-layer-group me-2"></i>What is Full Stack Development?
+                </div>
+                <div class="card-body">
+                    <div class="demo-container mt-5">
+                        <h5 class="demo-title mb-4">Full Stack Architecture Diagram</h5>
+                        
+                        <div class="text-center mb-4">
+                            <div class="architecture-image-container">
+                                <img src="https://miro.medium.com/v2/resize:fit:1400/1*enEX6_JJn388UmRWqYFQlg.png" 
+                                     alt="Full Stack Architecture Diagram" 
+                                     class="img-fluid architecture-image">
+                                <div class="image-caption mt-2">
+                                    <small class="text-muted">Full stack architecture showing frontend, backend, and database layers</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                                            
+                    <p>Full stack development involves working on both the front-end (client side) and back-end (server side) of web applications. A complete full stack application consists of three main layers:</p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-4">
+                            <div class="atm-flow-step">
+                                <h5><i class="fas fa-desktop me-2" style="color: #007bff;"></i>Front-End</h5>
+                                <p>The user interface that users interact with directly.</p>
+                                <ul>
+                                    <li>HTML for structure</li>
+                                    <li>CSS for styling</li>
+                                    <li>JavaScript for interactivity</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="atm-flow-step">
+                                <h5><i class="fas fa-server me-2" style="color: #28a745;"></i>Back-End</h5>
+                                <p>Server-side logic that processes requests and manages data.</p>
+                                <ul>
+                                    <li>Node.js, Python, PHP</li>
+                                    <li>Business logic</li>
+                                    <li>API endpoints</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="atm-flow-step">
+                                <h5><i class="fas fa-database me-2" style="color: #ffc107;"></i>Database</h5>
+                                <p>Data storage and retrieval system.</p>
+                                <ul>
+                                    <li>MySQL, MongoDB</li>
+                                    <li>Data persistence</li>
+                                    <li>Query processing</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-container">
+                        <h5 class="demo-title">ATM Machine Simulation - Full Stack Demonstration</h5>
+                        
+                        <!-- PIN HINT - Visible but not in ATM UI -->
+                        <div class="pin-hint">
+                            <i class="fas fa-lightbulb"></i>
+                            <strong>DEMO HINT:</strong> For testing purposes, use any 4-digit PIN (e.g., 1234, 0000, etc.)
+                        </div>
+                        
+                        <p>Let's simulate how an ATM transaction flows through the full stack:</p>
+                        
+                        <div class="row">
+                            <div class="col-md-5">
+                                <div class="atm-interface">
+                                    <h5 class="text-center mb-4 text-white"><i class="fas fa-university me-2"></i>SecureBank ATM</h5>
+                                    
+                                    <div class="atm-screen" id="atmScreen">
+                                        Welcome to SecureBank ATM<br>
+                                        Please insert your card
+                                    </div>
+                                    
+                                    <div class="row mb-3">
+                                        <div class="col-9">
+                                            <input type="password" class="form-control atm-input" id="pinInput" placeholder="Enter 4-digit PIN" maxlength="4" disabled>
+                                        </div>
+                                        <div class="col-3">
+                                            <button class="btn atm-button w-100" onclick="enterPIN()" id="pinBtn" disabled>
+                                                <i class="fas fa-key"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row mb-3">
+                                        <div class="col-6">
+                                            <input type="number" class="form-control atm-input" id="amountInput" placeholder="Amount ($)" disabled>
+                                        </div>
+                                        <div class="col-6">
+                                            <!-- FIXED DROPDOWN STYLING -->
+                                            <select class="form-select atm-select" id="accountType" disabled>
+                                                <option value="savings">Savings Account</option>
+                                                <option value="current">Current Account</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row g-2 mb-3">
+                                        <div class="col-4">
+                                            <button class="btn atm-button atm-button-warning w-100" onclick="atmTransaction('balance')" id="balanceBtn" disabled>
+                                                <i class="fas fa-dollar-sign me-1"></i>Balance
+                                            </button>
+                                        </div>
+                                        <div class="col-4">
+                                            <button class="btn atm-button atm-button-success w-100" onclick="atmTransaction('deposit')" id="depositBtn" disabled>
+                                                <i class="fas fa-plus me-1"></i>Deposit
+                                            </button>
+                                        </div>
+                                        <div class="col-4">
+                                            <button class="btn atm-button atm-button-danger w-100" onclick="atmTransaction('withdraw')" id="withdrawBtn" disabled>
+                                                <i class="fas fa-minus me-1"></i>Withdraw
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row g-2">
+                                        <div class="col-6">
+                                            <button class="btn atm-button w-100" onclick="insertCard()" id="cardBtn">
+                                                <i class="fas fa-credit-card me-1"></i>Insert Card
+                                            </button>
+                                        </div>
+                                        <div class="col-6">
+                                            <button class="btn atm-button atm-button-danger w-100" onclick="ejectCard()" id="ejectBtn" disabled>
+                                                <i class="fas fa-sign-out-alt me-1"></i>Eject Card
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="transaction-history">
+                                        <h6 class="text-white">Transaction History</h6>
+                                        <div id="transactionList">
+                                            <div class="transaction-item transaction-info">
+                                                Session Started
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-7">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h6 class="card-title">2. Full Stack Process Flow</h6>
+                                        <div id="flowOutput" class="small">
+                                            <p class="text-muted">Click "Insert Card" to begin ATM transaction flow...</p>
+                                        </div>
+                                        <div id="transactionResult" class="mt-3"></div>
+                                        
+                                        <div class="mt-4">
+                                            <h6>Complete ATM Transaction Flow:</h6>
+                                            <ol>
+                                                <li>User inserts card (Front-End)</li>
+                                                <li>ATM reads card data and prompts for PIN</li>
+                                                <li>Back-End validates card and PIN</li>
+                                                <li>Database verifies account status and balance</li>
+                                                <li>User selects transaction type</li>
+                                                <li>Back-End processes transaction request</li>
+                                                <li>Database updates account balance</li>
+                                                <li>ATM dispenses cash/receipt (Front-End)</li>
+                                                <li>Transaction log stored in database</li>
+                                            </ol>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="example-highlight">
+                        <h6><i class="fas fa-video me-2"></i>Video Tutorial</h6>
+                        <p>Click the video thumbnail below to watch this comprehensive full stack development tutorial on YouTube:</p>
+                        
+                        <a href="https://www.youtube.com/watch?v=8KaJRw-rfn8" target="_blank" class="video-thumbnail-link">
+                            <div class="video-thumbnail-container mb-3">
+                                <img src="https://img.youtube.com/vi/8KaJRw-rfn8/maxresdefault.jpg" 
+                                     alt="Full Stack Development Tutorial Thumbnail" 
+                                     class="video-thumbnail"
+                                     onerror="this.src='https://img.youtube.com/vi/8KaJRw-rfn8/hqdefault.jpg'">
+                                <div class="video-play-button">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                            </div>
+                            <div class="text-center mt-2">
+                                <small class="text-muted">
+                                    <i class="fas fa-clock me-1"></i> 10:15 min • Full Stack Web Development in 10 Minutes
+                                </small>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Full Stack Development Portfolio</h5>
+                    <p>Demonstrating practical understanding of modern web technologies through working examples.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Technologies</h5>
+                    <ul class="list-unstyled">
+                        <li>HTML5</li>
+                        <li>CSS3</li>
+                        <li>Bootstrap 5</li>
+                        <li>JavaScript</li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Student</h5>
+                    <p>Nikhil Pandey<br>
+                    BSc Cyber Security & Digital Forensics<br>
+                    University of Sunderland</p>
+                </div>
+            </div>
+            <hr class="bg-light my-4">
+            <div class="text-center">
+                <p class="mb-0">© 2025 Full Stack Development Portfolio - Assignment Submission</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        let currentBalance = 1500.00;
+        let cardInserted = false;
+        let pinEntered = false;
+        
+        async function insertCard() {
+            const flowOutput = document.getElementById('flowOutput');
+            const atmScreen = document.getElementById('atmScreen');
+            
+            flowOutput.innerHTML = '<div class="spinner-border spinner-border-sm text-primary"></div> Starting ATM transaction...';
+            atmScreen.innerHTML = '<span style="color:#27ae60">Card inserted</span><br>Please enter your PIN<br><small style="color:#f39c12">(Use any 4-digit number)</small>';
+            
+            // Enable PIN input and button
+            document.getElementById('pinInput').disabled = false;
+            document.getElementById('pinBtn').disabled = false;
+            document.getElementById('cardBtn').disabled = true;
+            document.getElementById('ejectBtn').disabled = false;
+            
+            const steps = [
+                {time: 500, text: '1. Frontend: Card inserted into ATM'},
+                {time: 1000, text: '2. Hardware: Card reader scans magnetic stripe'},
+                {time: 1500, text: '3. HTTP: Card data sent to banking server'},
+                {time: 2000, text: '4. Backend: Validating card authenticity'},
+                {time: 2500, text: '5. Database: Checking card status (active/blocked)'}
+            ];
+            
+            for (let i = 0; i < steps.length; i++) {
+                await new Promise(resolve => setTimeout(resolve, steps[i].time - (i > 0 ? steps[i-1].time : 0)));
+                flowOutput.innerHTML += `<div class="text-success">✓ ${steps[i].text}</div>`;
+            }
+            
+            flowOutput.innerHTML += `<div class="text-primary">✓ Card validated. Awaiting PIN entry...</div>`;
+            cardInserted = true;
+            addTransaction("Card Inserted", "info");
+        }
+        
+        async function enterPIN() {
+            const pin = document.getElementById('pinInput').value;
+            const flowOutput = document.getElementById('flowOutput');
+            const atmScreen = document.getElementById('atmScreen');
+            
+            if(pin.length !== 4 || !/^\d+$/.test(pin)) {
+                atmScreen.innerHTML = '<span style="color:#e74c3c">Invalid PIN format</span><br>Enter 4 digits<br><small style="color:#f39c12">(Use any 4-digit number)</small>';
+                addTransaction("Invalid PIN Attempt", "warning");
+                return;
+            }
+            
+            atmScreen.innerHTML = '<span style="color:#f39c12">Verifying PIN...</span>';
+            flowOutput.innerHTML += '<div class="text-warning">→ PIN entered (masked)</div>';
+            
+            const steps = [
+                {time: 500, text: '6. HTTP: PIN sent securely to server'},
+                {time: 1000, text: '7. Backend: Hashing PIN for comparison'},
+                {time: 1500, text: '8. Database: Comparing with stored PIN hash'},
+                {time: 2000, text: '9. Backend: PIN verification successful'}
+            ];
+            
+            for (let i = 0; i < steps.length; i++) {
+                await new Promise(resolve => setTimeout(resolve, steps[i].time - (i > 0 ? steps[i-1].time : 0)));
+                flowOutput.innerHTML += `<div class="text-success">✓ ${steps[i].text}</div>`;
+            }
+            
+            atmScreen.innerHTML = '<span style="color:#27ae60">PIN verified</span><br>Select transaction type';
+            
+            // Enable transaction buttons
+            document.getElementById('balanceBtn').disabled = false;
+            document.getElementById('depositBtn').disabled = false;
+            document.getElementById('withdrawBtn').disabled = false;
+            document.getElementById('amountInput').disabled = false;
+            document.getElementById('accountType').disabled = false;
+            pinEntered = true;
+            addTransaction("PIN Verified", "success");
+        }
+        
+        async function atmTransaction(type) {
+            if(!cardInserted || !pinEntered) return;
+            
+            const amountInput = document.getElementById('amountInput');
+            const flowOutput = document.getElementById('flowOutput');
+            const atmScreen = document.getElementById('atmScreen');
+            const transactionResult = document.getElementById('transactionResult');
+            
+            let amount = 0;
+            if(type !== 'balance') {
+                amount = parseFloat(amountInput.value);
+                if(isNaN(amount) || amount <= 0) {
+                    atmScreen.innerHTML = '<span style="color:#e74c3c">Invalid amount</span><br>Enter positive number';
+                    return;
+                }
+            }
+            
+            atmScreen.innerHTML = `<span style="color:#f39c12">Processing ${type}...</span>`;
+            flowOutput.innerHTML += `<div class="text-info">→ ${type.charAt(0).toUpperCase() + type.slice(1)} request initiated</div>`;
+            
+            const steps = [
+                {time: 500, text: `10. Frontend: ${type} request sent`},
+                {time: 1000, text: '11. HTTP: Transaction data transmitted'},
+                {time: 1500, text: '12. Backend: Processing business logic'},
+                {time: 2000, text: '13. Database: Checking account balance'},
+                {time: 2500, text: '14. Database: Updating records'}
+            ];
+            
+            for (let i = 0; i < steps.length; i++) {
+                await new Promise(resolve => setTimeout(resolve, steps[i].time - (i > 0 ? steps[i-1].time : 0)));
+                flowOutput.innerHTML += `<div class="text-success">✓ ${steps[i].text}</div>`;
+            }
+            
+            let resultHtml = '';
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            
+            switch(type) {
+                case 'balance':
+                    atmScreen.innerHTML = `<span style="color:#27ae60">Current Balance:</span><br><strong style="color:#27ae60">$${currentBalance.toFixed(2)}</strong>`;
+                    resultHtml = `<div class="alert alert-info">
+                        <h6>Balance Inquiry Successful!</h6>
+                        <p>Account Balance: <strong>$${currentBalance.toFixed(2)}</strong></p>
+                        <small>Time: ${now.toLocaleString()}</small>
+                    </div>`;
+                    addTransaction(`Balance Check: $${currentBalance.toFixed(2)}`, "info");
+                    break;
+                    
+                case 'deposit':
+                    if(amount > 10000) {
+                        atmScreen.innerHTML = '<span style="color:#e74c3c">Deposit limit exceeded</span><br>Max $10,000 per transaction';
+                        resultHtml = `<div class="alert alert-danger">
+                            <h6>Deposit Failed!</h6>
+                            <p>Maximum deposit limit is $10,000 per transaction</p>
+                        </div>`;
+                        addTransaction(`Deposit Failed: Limit Exceeded`, "warning");
+                    } else {
+                        currentBalance += amount;
+                        atmScreen.innerHTML = `<span style="color:#27ae60">Deposit successful!</span><br>New balance: <strong style="color:#27ae60">$${currentBalance.toFixed(2)}</strong>`;
+                        resultHtml = `<div class="alert alert-success">
+                            <h6>Deposit Successful!</h6>
+                            <p>Amount deposited: <strong>$${amount.toFixed(2)}</strong></p>
+                            <p>New balance: <strong>$${currentBalance.toFixed(2)}</strong></p>
+                            <small>Time: ${now.toLocaleString()}</small>
+                        </div>`;
+                        addTransaction(`Deposit: +$${amount.toFixed(2)}`, "success");
+                    }
+                    break;
+                    
+                case 'withdraw':
+                    if(amount > currentBalance) {
+                        atmScreen.innerHTML = '<span style="color:#e74c3c">Insufficient funds!</span><br>Available: <strong style="color:#27ae60">$${currentBalance.toFixed(2)}</strong>';
+                        resultHtml = `<div class="alert alert-danger">
+                            <h6>Withdrawal Failed!</h6>
+                            <p>Insufficient funds. Available: <strong>$${currentBalance.toFixed(2)}</strong></p>
+                        </div>`;
+                        addTransaction(`Withdrawal Failed: Insufficient funds`, "warning");
+                    } else if(amount > 2000) {
+                        atmScreen.innerHTML = '<span style="color:#e74c3c">Withdrawal limit exceeded</span><br>Max $2,000 per transaction';
+                        resultHtml = `<div class="alert alert-danger">
+                            <h6>Withdrawal Failed!</h6>
+                            <p>Maximum withdrawal limit is $2,000 per transaction</p>
+                        </div>`;
+                        addTransaction(`Withdrawal Failed: Limit Exceeded`, "warning");
+                    } else {
+                        currentBalance -= amount;
+                        atmScreen.innerHTML = `<span style="color:#27ae60">Withdrawal successful!</span><br>Dispensing <strong style="color:#27ae60">$${amount.toFixed(2)}</strong><br>New balance: <strong style="color:#27ae60">$${currentBalance.toFixed(2)}</strong>`;
+                        resultHtml = `<div class="alert alert-success">
+                            <h6>Withdrawal Successful!</h6>
+                            <p>Amount withdrawn: <strong>$${amount.toFixed(2)}</strong></p>
+                            <p>Cash dispensed. New balance: <strong>$${currentBalance.toFixed(2)}</strong></p>
+                            <small>Time: ${now.toLocaleString()}</small>
+                        </div>`;
+                        addTransaction(`Withdrawal: -$${amount.toFixed(2)}`, "debit");
+                    }
+                    break;
+            }
+            
+            transactionResult.innerHTML = resultHtml;
+            
+            // Clear amount field
+            amountInput.value = '';
+            
+            // Add final step
+            setTimeout(() => {
+                flowOutput.innerHTML += `<div class="text-success">✓ 15. Transaction completed successfully</div>`;
+            }, 500);
+        }
+        
+        function ejectCard() {
+            const atmScreen = document.getElementById('atmScreen');
+            const flowOutput = document.getElementById('flowOutput');
+            
+            atmScreen.innerHTML = '<span style="color:#3498db">Card ejected</span><br>Thank you for banking with us!';
+            flowOutput.innerHTML += '<div class="text-info">→ Card ejected. Session ended.</div>';
+            
+            // Reset all inputs and buttons
+            document.getElementById('pinInput').disabled = true;
+            document.getElementById('pinBtn').disabled = true;
+            document.getElementById('balanceBtn').disabled = true;
+            document.getElementById('depositBtn').disabled = true;
+            document.getElementById('withdrawBtn').disabled = true;
+            document.getElementById('amountInput').disabled = true;
+            document.getElementById('accountType').disabled = true;
+            document.getElementById('cardBtn').disabled = false;
+            document.getElementById('ejectBtn').disabled = true;
+            
+            document.getElementById('pinInput').value = '';
+            document.getElementById('amountInput').value = '';
+            
+            cardInserted = false;
+            pinEntered = false;
+            addTransaction("Card Ejected - Session Ended", "info");
+        }
+        
+        function addTransaction(text, type) {
+            const transactionList = document.getElementById('transactionList');
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            
+            let typeClass = '';
+            switch(type) {
+                case 'success': typeClass = 'transaction-credit'; break;
+                case 'debit': typeClass = 'transaction-debit'; break;
+                case 'warning': typeClass = 'text-warning'; break;
+                case 'info': typeClass = 'transaction-info'; break;
+            }
+            
+            const transactionItem = document.createElement('div');
+            transactionItem.className = `transaction-item ${typeClass}`;
+            transactionItem.innerHTML = `${text} - ${timeStr}`;
+            
+            transactionList.insertBefore(transactionItem, transactionList.firstChild);
+            
+            // Keep only last 5 transactions
+            if(transactionList.children.length > 5) {
+                transactionList.removeChild(transactionList.lastChild);
+            }
+        }
+    </script>
+</body>
+</html>

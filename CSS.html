@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS - Nikhil Pandey</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+        }
+        
+        .navbar {
+            background-color: var(--primary);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 100px 0;
+        }
+        
+        .section-card {
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .card-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+            font-weight: 600;
+        }
+        
+        .card-body {
+            padding: 30px;
+        }
+        
+        .demo-container {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 25px 0;
+            border: 2px dashed #dee2e6;
+        }
+        
+        .code-display {
+            background-color: #2d3748;
+            color: #e2e8f0;
+            border-radius: 6px;
+            padding: 20px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            margin: 15px 0;
+            max-height: 700px;
+            overflow-y: auto;
+        }
+        
+        .example-highlight {
+            background-color: #e8f4fd;
+            border-left: 4px solid var(--secondary);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .live-demo {
+            border: 2px solid var(--secondary);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            background-color: white;
+        }
+        
+        .demo-title {
+            color: var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .tab-content {
+            padding: 20px;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+        }
+        
+        .nav-tabs .nav-link.active {
+            background-color: #f8f9fa;
+            border-bottom-color: #f8f9fa;
+        }
+        
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="mainpage.html">
+            <i class="fas fa-code me-2"></i>Nikhil Pandey e-Portfolio
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="fullstack.html">Full Stack</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="Html.html">HTML</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="CSS.html">CSS</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="Bootstrap.html">Bootstrap</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="Javascript.html">JavaScript</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="display-4">Full Stack Development Portfolio</h1>
+            <p class="lead">Demonstrating practical understanding of HTML, CSS, Bootstrap, and JavaScript</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <section id="css">
+            <div class="section-card">
+                <div class="card-header">
+                    <i class="fab fa-css3-alt me-2"></i>CSS - Cascading Style Sheets
+                </div>
+                <div class="card-body">
+                    <p>CSS controls the visual presentation of HTML documents, including layout, colors, typography, and responsive behavior.</p>
+                    
+                    <div class="example-highlight">
+                        <h6><i class="fas fa-file-code me-2"></i>Example</h6>
+                        <p><strong>What it demonstrates:</strong> This shows various styling techniques including layout management, color schemes, typography, responsive design, and modern CSS features.</p>
+                    </div>
+                    
+                    <div class="demo-container">
+                        <h5 class="demo-title mb-3">CSS Styling Demo - Resume with CSS</h5>
+                        
+                        <ul class="nav nav-tabs" id="cssTabs" role="tablist">
+                            <li class="nav-item">
+                                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#cssCode">Code</button>
+                            </li>
+                            <li class="nav-item">
+                                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#cssPreview">Preview</button>
+                            </li>
+                        </ul>
+                        
+                        <div class="tab-content">
+                            <div class="tab-pane fade show active" id="cssCode">
+                                <div class="code-display">
+                                    <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;
+  &lt;title&gt;Nikhil Pandey - Resume&lt;/title&gt;
+  &lt;style&gt;
+    / Base /
+    {box-sizing:border-box;margin:0;padding:0}
+    body{
+      font:14px/1.5 "Segoe UI",sans-serif;
+      background:linear-gradient(180deg,#e6f0ff,#fff);
+      color:#132033;
+      padding:24px;
+      display:flex;
+      justify-content:center;
+      min-height:100vh;
+    }
+
+    / Card /
+    .card{
+      width:100%;
+      max-width:900px;
+      background:#fff;
+      border-radius:12px;
+      box-shadow:0 14px 40px rgba(4,25,66,.12);
+      border-top:6px solid #2563eb;
+      height:fit-content;
+    }
+
+    / Header /
+    header{
+      padding:28px 32px;
+      background:linear-gradient(90deg,rgba(37,99,235,.06),rgba(99,102,241,.02));
+    }
+    h1{
+      font-size:28px;
+      letter-spacing:1px;
+      color:#071233;
+      margin-bottom:6px;
+    }
+    header p{color:#334155;opacity:.95}
+    hr{
+      margin-top:16px;
+      border:0;
+      height:1px;
+      background:linear-gradient(90deg,transparent,rgba(37,99,235,.12),transparent);
+    }
+
+    / Grid Layout /
+    .main{
+      display:grid;
+      grid-template-columns:1fr 320px;
+      gap:26px;
+      padding:28px 32px 40px;
+    }
+
+    / Typography /
+    h2{
+      font-size:16px;
+      color:#0f1724;
+      margin-bottom:10px;
+      display:flex;
+      align-items:center;
+    }
+    h2::before{
+      content:"";
+      width:8px;
+      height:8px;
+      border-radius:2px;
+      background:#2563eb;
+      margin-right:10px;
+    }
+    h3{
+      margin:10px 0 6px;
+      color:#0b1220;
+      font-size:14px;
+    }
+    section{margin-bottom:20px}
+    p{color:#243444;margin-bottom:8px}
+    strong{color:#0b1220}
+    ul{margin:6px 0 0 18px;color:#233142}
+    li{margin-bottom:6px}
+
+    / Sidebar /
+    aside{
+      background:#fafcff;
+      border-radius:8px;
+      padding:16px;
+      border:1px solid rgba(37,99,235,.06);
+      height:fit-content;
+    }
+    .skill{
+      margin-bottom:12px;
+      padding:10px;
+      border-radius:8px;
+      background:linear-gradient(180deg,#fff,#f6f9ff);
+      box-shadow:0 6px 18px rgba(37,99,235,.04);
+      border-left:4px solid #7c3aed;
+    }
+    .skill b{display:block;margin-bottom:6px;color:#0b1220}
+    .skill span{color:#334155}
+
+    / Job Title /
+    .job{
+      color:#7c3aed;
+      font-weight:700;
+      display:inline-block;
+      margin-bottom:8px;
+    }
+
+    / Responsive /
+    @media(max-width:880px){
+      .main{grid-template-columns:1fr;padding:20px}
+      aside{order:2;margin-top:8px}
+    }
+    @media(max-width:480px){
+      header{padding:18px}
+      h1{font-size:20px}
+      body{padding:14px}
+    }
+    @media print{
+      body{background:#fff;padding:0}
+      .card{box-shadow:none;border:none;max-width:100%}
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="card"&gt;
+    &lt;header&gt;
+      &lt;h1&gt;NIKHIL PANDEY&lt;/h1&gt;
+      &lt;p&gt;pandeynikhil754@gmail.com | +977 9746500287&lt;/p&gt;
+      &lt;hr&gt;
+    &lt;/header&gt;
+
+    &lt;div class="main"&gt;
+      &lt;div&gt;
+        &lt;section&gt;
+          &lt;h2&gt;EDUCATION&lt;/h2&gt;
+          &lt;p&gt;&lt;strong&gt;University of Sunderland, ISMT College&lt;/strong&gt;&lt;/p&gt;
+          &lt;p&gt;BSc (Hons) Cyber Security and Digital Forensics (Expected 2027)&lt;/p&gt;
+        &lt;/section&gt;
+
+        &lt;section&gt;
+          &lt;h2&gt;RELEVANT EXPERIENCE&lt;/h2&gt;
+          &lt;p class="job"&gt;QA Intern / Trainee – Yarsa Labs&lt;/p&gt;
+
+          &lt;h3&gt;Project: Vein Finder Device Software&lt;/h3&gt;
+          &lt;ul&gt;
+            &lt;li&gt;Built real-time vision algorithm in Python/OpenCV targeting Raspberry Pi.&lt;/li&gt;
+            &lt;li&gt;Applied image enhancement, adaptive thresholding and filtering for vein detection.&lt;/li&gt;
+            &lt;li&gt;Tuned performance for low-latency embedded execution and smooth live output.&lt;/li&gt;
+          &lt;/ul&gt;
+
+          &lt;h3&gt;Project: Card Game&lt;/h3&gt;
+          &lt;ul&gt;
+            &lt;li&gt;Developed an interactive C#/.NET card game with AI opponent, swap mechanics and automated logging.&lt;/li&gt;
+          &lt;/ul&gt;
+
+          &lt;h3&gt;Research: AI for Propaganda & Misinformation&lt;/h3&gt;
+          &lt;ul&gt;
+            &lt;li&gt;Researched multimodal detection, credibility scoring and system-level mitigation approaches.&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/section&gt;
+      &lt;/div&gt;
+
+      &lt;aside&gt;
+        &lt;div class="skill"&gt;
+          &lt;b&gt;Programming&lt;/b&gt;
+          &lt;span&gt;Python, C#, HTML, CSS, JavaScript, SQL&lt;/span&gt;
+        &lt;/div&gt;
+
+        &lt;div class="skill"&gt;
+          &lt;b&gt;Networking & OS&lt;/b&gt;
+          &lt;span&gt;Cisco basics, Secure Networks, Linux, Windows, Bash&lt;/span&gt;
+        &lt;/div&gt;
+
+        &lt;div class="skill"&gt;
+          &lt;b&gt;QA & Tools&lt;/b&gt;
+          &lt;span&gt;Bug reporting, Test case execution, Embedded testing&lt;/span&gt;
+        &lt;/div&gt;
+
+        &lt;div class="skill"&gt;
+          &lt;b&gt;Languages&lt;/b&gt;
+          &lt;span&gt;English (B2-C1), German (B1)&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/aside&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+                                </div>
+                            </div>
+                            
+                            <div class="tab-pane fade" id="cssPreview">
+                                <div class="live-demo">
+                                    <iframe srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;style&gt;*{box-sizing:border-box;margin:0;padding:0}body{font:14px/1.5 &quot;Segoe UI&quot;,sans-serif;background:linear-gradient(180deg,#e6f0ff,#fff);color:#132033;padding:24px;display:flex;justify-content:center;min-height:100vh}.card{width:100%;max-width:900px;background:#fff;border-radius:12px;box-shadow:0 14px 40px rgba(4,25,66,.12);border-top:6px solid #2563eb;height:fit-content}header{padding:28px 32px;background:linear-gradient(90deg,rgba(37,99,235,.06),rgba(99,102,241,.02))}h1{font-size:28px;letter-spacing:1px;color:#071233;margin-bottom:6px}header p{color:#334155;opacity:.95}hr{margin-top:16px;border:0;height:1px;background:linear-gradient(90deg,transparent,rgba(37,99,235,.12),transparent)}.main{display:grid;grid-template-columns:1fr 320px;gap:26px;padding:28px 32px 40px}h2{font-size:16px;color:#0f1724;margin-bottom:10px;display:flex;align-items:center}h2::before{content:&quot;&quot;;width:8px;height:8px;border-radius:2px;background:#2563eb;margin-right:10px}h3{margin:10px 0 6px;color:#0b1220;font-size:14px}section{margin-bottom:20px}p{color:#243444;margin-bottom:8px}strong{color:#0b1220}ul{margin:6px 0 0 18px;color:#233142}li{margin-bottom:6px}aside{background:#fafcff;border-radius:8px;padding:16px;border:1px solid rgba(37,99,235,.06);height:fit-content}.skill{margin-bottom:12px;padding:10px;border-radius:8px;background:linear-gradient(180deg,#fff,#f6f9ff);box-shadow:0 6px 18px rgba(37,99,235,.04);border-left:4px solid #7c3aed}.skill b{display:block;margin-bottom:6px;color:#0b1220}.skill span{color:#334155}.job{color:#7c3aed;font-weight:700;display:inline-block;margin-bottom:8px}@media(max-width:880px){.main{grid-template-columns:1fr;padding:20px}aside{order:2;margin-top:8px}}@media(max-width:480px){header{padding:18px}h1{font-size:20px}body{padding:14px}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;card&quot;&gt;&lt;header&gt;&lt;h1&gt;NIKHIL PANDEY&lt;/h1&gt;&lt;p&gt;pandeynikhil754@gmail.com | +977 9746500287&lt;/p&gt;&lt;hr&gt;&lt;/header&gt;&lt;div class=&quot;main&quot;&gt;&lt;div&gt;&lt;section&gt;&lt;h2&gt;EDUCATION&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;University of Sunderland, ISMT College&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;BSc (Hons) Cyber Security and Digital Forensics (Expected 2027)&lt;/p&gt;&lt;/section&gt;&lt;section&gt;&lt;h2&gt;RELEVANT EXPERIENCE&lt;/h2&gt;&lt;p class=&quot;job&quot;&gt;QA Intern / Trainee – Yarsa Labs&lt;/p&gt;&lt;h3&gt;Project: Vein Finder Device Software&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;Built real-time vision algorithm in Python/OpenCV targeting Raspberry Pi.&lt;/li&gt;&lt;li&gt;Applied image enhancement, adaptive thresholding and filtering for vein detection.&lt;/li&gt;&lt;li&gt;Tuned performance for low-latency embedded execution and smooth live output.&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Project: Card Game&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;Developed an interactive C#/.NET card game with AI opponent, swap mechanics and automated logging.&lt;/li&gt;&lt;/ul&gt;&lt;h3&gt;Research: AI for Propaganda & Misinformation&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;Researched multimodal detection, credibility scoring and system-level mitigation approaches.&lt;/li&gt;&lt;/ul&gt;&lt;/section&gt;&lt;/div&gt;&lt;aside&gt;&lt;div class=&quot;skill&quot;&gt;&lt;b&gt;Programming&lt;/b&gt;&lt;span&gt;Python, C#, HTML, CSS, JavaScript, SQL&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;skill&quot;&gt;&lt;b&gt;Networking & OS&lt;/b&gt;&lt;span&gt;Cisco basics, Secure Networks, Linux, Windows, Bash&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;skill&quot;&gt;&lt;b&gt;QA & Tools&lt;/b&gt;&lt;span&gt;Bug reporting, Test case execution, Embedded testing&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;skill&quot;&gt;&lt;b&gt;Languages&lt;/b&gt;&lt;span&gt;English (B2-C1), German (B1)&lt;/span&gt;&lt;/div&gt;&lt;/aside&gt;&lt;/div&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;" 
+                                    style="width: 100%; height: 700px; border: 1px solid #dee2e6; border-radius: 4px;"></iframe>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <h6>CSS Concepts Demonstrated in this Resume:</h6>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <ul>
+                                        <li><strong>CSS Grid Layout:</strong> Modern grid system for responsive design</li>
+                                        <li><strong>Flexbox:</strong> Centering content with display: flex</li>
+                                        <li><strong>Gradients:</strong> Linear gradients for backgrounds</li>
+                                        <li><strong>Box Shadow:</strong> Depth and elevation effects</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul>
+                                        <li><strong>Media Queries:</strong> Responsive design for different screen sizes</li>
+                                        <li><strong>Pseudo-elements:</strong> Custom bullet points using ::before</li>
+                                        <li><strong>Print Media:</strong> Print-specific styling</li>
+                                        <li><strong>Modern CSS:</strong> Using fit-content, CSS variables, and modern units</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Full Stack Development Portfolio</h5>
+                    <p>Demonstrating practical understanding of modern web technologies through working examples.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Technologies</h5>
+                    <ul class="list-unstyled">
+                        <li>HTML5</li>
+                        <li>CSS3</li>
+                        <li>Bootstrap 5</li>
+                        <li>JavaScript</li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Student</h5>
+                    <p>Nikhil Pandey<br>
+                    BSc Cyber Security & Digital Forensics<br>
+                    University of Sunderland</p>
+                </div>
+            </div>
+            <hr class="bg-light my-4">
+            <div class="text-center">
+                <p class="mb-0">© 2025 Full Stack Development Portfolio - Assignment Submission</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
